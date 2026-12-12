@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAVIRU METHSARA (Don Kavee / KAVIXZ) — About Me</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        horror: ['Creepster', 'cursive'],
+                    },
+                    colors: {
+                        pitchBlack: '#050505',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #f4f4f5;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Strict Monochrome Horror Text Gradient */
+        .horror-text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #e4e4e7 50%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Ghost-White Button */
+        .btn-ghost-white {
+            background: #ffffff;
+            color: #050505;
+            transition: all 0.25s ease;
+        }
+        .btn-ghost-white:hover {
+            background: #e4e4e7;
+            box-shadow: 0 0 28px rgba(255, 255, 255, 0.65);
+            transform: translateY(-2px);
+        }
+
+        /* Monochrome Horror Atmosphere */
+        .vignette-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 48%, rgba(0, 0, 0, 0.92) 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+        .scanlines-overlay {
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.03) 0px,
+                rgba(255, 255, 255, 0.03) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            pointer-events: none;
+            z-index: 3;
+        }
+        .fog-orb-1 {
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+            filter: blur(22px);
+        }
+        .fog-orb-2 {
+            background: radial-gradient(circle, rgba(212, 212, 216, 0.06) 0%, transparent 70%);
+            filter: blur(28px);
+        }
+
+        /* Horror Card Styling */
+        .horror-card {
+            background: rgba(12, 12, 14, 0.92);
+            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .horror-card:hover {
+            border-color: rgba(255, 255, 255, 0.55);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 255, 255, 0.08);
+        }
+
+        /* Horror Glitch & Flicker Keyframes */
+        @keyframes horrorGlitch {
+            0%, 92%, 100% {
+                transform: translate(0, 0) skew(0deg);
+                text-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+            }
+            93% {
+                transform: translate(-3px, 1px) skew(-2deg);
+                text-shadow: 3px 0 rgba(255, 255, 255, 0.8), -3px 0 rgba(161, 161, 170, 0.8);
+            }
+            95% {
+                transform: translate(3px, -1px) skew(2deg);
+                text-shadow: -3px 0 rgba(255, 255, 255, 0.8), 3px 0 rgba(113, 113, 122, 0.8);
+            }
+            97% {
+                transform: translate(-2px, -1px) skew(-1deg);
+                text-shadow: 2px 0 rgba(255, 255, 255, 0.7);
+            }
+        }
+        .horror-glitch-text {
+            animation: horrorGlitch 4.5s infinite;
+        }
+
+        @keyframes neonFlicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                opacity: 1;
+            }
+            20%, 24%, 55% {
+                opacity: 0.35;
+            }
+        }
+        .neon-flicker {
+            animation: neonFlicker 5s infinite;
+        }
+
+        /* Avatar Rings */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .avatar-ring-outer {
+            animation: spinSlow 16s linear infinite;
+            transform-origin: center;
+        }
+        .avatar-ring-inner {
+            animation: spinReverse 11s linear infinite;
+            transform-origin: center;
+        }
+        .text-avatar-core {
+            background: radial-gradient(circle at 30% 30%, #18181b 0%, #050505 75%);
+            box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.18), 0 0 32px rgba(255, 255, 255, 0.25);
+        }
+
+        /* Visualizer Bars */
+        @keyframes waveBar {
+            0%, 100% { height: 20%; }
+            50% { height: 92%; }
+        }
+        .eq-bar {
+            animation: waveBar 1.1s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-white selection:text-pitchBlack">
+
+    <!-- Horror Atmospheric Overlays -->
+    <div class="vignette-overlay"></div>
+    <div class="scanlines-overlay"></div>
+    <div class="fixed top-[-10%] left-[-10%] w-[520px] h-[520px] fog-orb-1 rounded-full pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[600px] h-[600px] fog-orb-2 rounded-full pointer-events-none z-0"></div>
+
+    <!-- Top VHS REC HUD Strip -->
+    <div class="relative z-40 bg-black border-b border-white/10 px-4 py-1.5 text-[11px] font-mono text-zinc-400 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-white neon-flicker"></span>
+            <span class="tracking-widest text-zinc-300">REC // NOCTURNAL_ARCHIVE</span>
+        </div>
+        <span id="vhsClock" class="tracking-wider text-zinc-400">00:00:00</span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-[#050505]/90 backdrop-blur-md border-b border-white/15">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Matching Animated Switching Text Badge -->
+                <a href="#home" class="font-display font-bold text-lg sm:text-xl tracking-widest flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-xl border border-white/40 bg-white/5 flex items-center justify-center group-hover:border-white transition-colors">
+                        <span id="navTextBadge" class="font-mono text-xs font-extrabold text-white tracking-tighter">DK</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-zinc-500">[</span>
+                        <span id="navBrandTitle" class="text-white horror-glitch-text">DON KAVEE</span>
+                        <span class="text-zinc-500">]</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-zinc-400">
+                    <a href="#home" class="hover:text-white transition-colors">Home</a>
+                    <a href="#videos" class="hover:text-white transition-colors">TikTok Vault</a>
+                    <a href="#skills" class="hover:text-white transition-colors">Skills & Craft</a>
+                    <a href="#socials" class="hover:text-white transition-colors">Social Hub</a>
+                </div>
+
+                <!-- Quick Connect Button -->
+                <a href="#socials" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white hover:text-pitchBlack border border-white/25 transition-all flex items-center gap-2">
+                    <span>Summon</span>
+                    <i class="fa-solid fa-bolt text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24 space-y-24">
+
+        <!-- 1. HERO SECTION -->
+        <section id="home" class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 pt-4">
+            <!-- Left Content -->
+            <div class="flex-1 text-center lg:text-left space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/20 text-xs font-mono text-zinc-300">
+                    <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                    <span>DON KAVEE ⛈️ • × K A V I X Z ⚡🥷</span>
+                </div>
+
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+                    <span class="block text-zinc-400 text-xl sm:text-2xl font-medium mb-2 font-mono">
+                        &gt;_ ENTERING THE VOID OF
+                    </span>
+                    <span class="horror-text-gradient horror-glitch-text">KAVIRU METHSARA</span>
+                </h1>
+
+                <!-- Typewriter Line -->
+                <div class="h-7 flex items-center justify-center lg:justify-start font-mono text-sm sm:text-base text-zinc-300">
+                    <span class="text-zinc-500 mr-2">$</span>
+                    <span id="typewriterText" class="border-r-2 border-white pr-1"></span>
+                </div>
+
+                <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    Creator, coder, and night-owl thinker blending <span class="text-white font-medium">web development</span>,
+                    <span class="text-zinc-200 font-medium">slowed &amp; reverb / glitch video edits</span>,
+                    <span class="text-white font-medium">SMC &amp; Wyckoff technical analysis</span>, and
+                    <span class="text-zinc-200 font-medium">high-reflex gaming</span> into a dark monochrome aesthetic.
+                </p>
+
+                <!-- Quick Stats Bar -->
+                <div class="grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0 pt-1">
+                    <div class="horror-card rounded-2xl p-3 border border-white/15 text-center">
+                        <p class="font-display text-xl sm:text-2xl font-bold text-white">125</p>
+                        <p class="text-[11px] font-mono uppercase text-zinc-400">Followers</p>
+                    </div>
+                    <div class="horror-card rounded-2xl p-3 border border-white/15 text-center">
+                        <p class="font-display text-xl sm:text-2xl font-bold text-white">1,548</p>
+                        <p class="text-[11px] font-mono uppercase text-zinc-400">Likes</p>
+                    </div>
+                    <div class="horror-card rounded-2xl p-3 border border-white/15 text-center">
+                        <p class="font-display text-xl sm:text-2xl font-bold text-white">169</p>
+                        <p class="text-[11px] font-mono uppercase text-zinc-400">Following</p>
+                    </div>
+                </div>
+
+                <!-- Primary CTA Buttons -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#videos" class="btn-ghost-white px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 shadow-lg">
+                        <i class="fa-brands fa-tiktok"></i> Watch TikTok Vault
+                    </a>
+                    <a href="#socials" class="px-7 py-3.5 rounded-xl font-semibold text-white bg-white/5 hover:bg-white/15 border border-white/20 text-sm sm:text-base transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-ghost text-zinc-300"></i> Social Hub
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Animated Switching Text Avatar Card -->
+            <div class="w-full max-w-sm lg:w-96">
+                <div class="horror-card rounded-3xl p-7 relative border border-white/20 text-center">
+                    <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-white to-transparent"></div>
+
+                    <!-- Circular Horror Switching Text Avatar -->
+                    <div class="avatar-container relative w-44 h-44 mx-auto mb-5 flex items-center justify-center cursor-pointer" onclick="triggerAvatarSwitch()" title="Click to switch identity">
+                        <svg class="avatar-ring-outer absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 180 180">
+                            <circle cx="90" cy="90" r="85" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2" stroke-dasharray="28 14 6 14" stroke-linecap="round" />
+                        </svg>
+
+                        <svg class="avatar-ring-inner absolute inset-2.5 w-[calc(100%-20px)] h-[calc(100%-20px)] pointer-events-none" viewBox="0 0 160 160">
+                            <circle cx="80" cy="80" r="74" fill="none" stroke="#a1a1aa" stroke-width="1.5" stroke-opacity="0.6" stroke-dasharray="42 20" stroke-linecap="round" />
+                        </svg>
+
+                        <div id="textAvatarCore" class="text-avatar-core relative w-36 h-36 rounded-full border border-white/40 z-10 flex flex-col items-center justify-center px-3 select-none overflow-hidden transition-opacity duration-200">
+                            <svg class="w-5 h-5 text-white mb-1 opacity-90" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+                            </svg>
+
+                            <span id="avatarMainText" class="font-display font-black text-sm sm:text-base tracking-wider text-white leading-tight text-center">
+                                DON KAVEE ⛈️
+                            </span>
+
+                            <span class="w-12 h-[1px] bg-white/30 my-1.5"></span>
+
+                            <span id="avatarSubText" class="font-mono text-[10px] tracking-widest uppercase text-zinc-400">
+                                @donkavii0
+                            </span>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="triggerAvatarSwitch()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-[11px] font-mono text-zinc-300 mb-2 cursor-pointer transition-colors">
+                        <i class="fa-solid fa-repeat text-[10px] text-white"></i>
+                        <span>SWITCH: DON KAVEE / KAVIXZ</span>
+                    </button>
+
+                    <h2 id="cardIdentityHeader" class="font-display text-xl font-bold text-white tracking-wider">Don Kavee ⛈️</h2>
+                    <p class="text-xs text-zinc-400 font-mono mt-1">@donkavii0 • × K A V I X Z ⚡🥷</p>
+
+                    <div class="mt-5 pt-5 border-t border-white/15 grid grid-cols-3 gap-2 text-center">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider text-zinc-500">Origin</p>
+                            <p class="text-sm font-semibold text-white mt-0.5">Sri Lanka</p>
+                        </div>
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider text-zinc-500">Realm</p>
+                            <p class="text-sm font-semibold text-zinc-200 mt-0.5">Tech &amp; SMC</p>
+                        </div>
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider text-zinc-500">Presence</p>
+                            <p class="text-sm font-semibold text-white mt-0.5 flex items-center justify-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> Online
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TIKTOK VIDEOS SHOWCASE SECTION (TIKTOK VAULT) -->
+        <section id="videos" class="space-y-10">
+            <div class="text-center space-y-3">
+                <span class="text-xs font-mono uppercase tracking-[0.25em] text-zinc-400">// ARCHIVED TRANSMISSIONS</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide horror-glitch-text">
+                    TIKTOK VAULT // VIDEOS
+                </h2>
+                <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto">
+                    Tap any vertical reel below to preview details or open directly on TikTok.
+                </p>
+            </div>
+
+            <!-- 4-Column 9:16 Vertical TikTok Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Video 1: Slowed & Reverb Dark Edits -->
+                <div onclick="openVideoModal(0)" class="horror-card rounded-2xl p-3.5 border border-white/20 flex flex-col justify-between cursor-pointer group">
+                    <div class="relative aspect-[9/16] w-full rounded-xl bg-gradient-to-b from-zinc-900 via-[#080808] to-black border border-white/15 overflow-hidden flex flex-col justify-between p-4">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-zinc-400 z-10">
+                            <span class="px-2 py-0.5 rounded bg-black/70 border border-white/20 text-white">01 // AUDIO</span>
+                            <span>9:16 REEL</span>
+                        </div>
+
+                        <div class="my-auto flex flex-col items-center justify-center gap-4 z-10">
+                            <div class="flex items-end justify-center gap-1.5 h-20 w-full px-4">
+                                <span class="eq-bar w-1.5 bg-white rounded-full" style="animation-delay: 0.0s;"></span>
+                                <span class="eq-bar w-1.5 bg-zinc-400 rounded-full" style="animation-delay: 0.2s;"></span>
+                                <span class="eq-bar w-1.5 bg-white rounded-full" style="animation-delay: 0.4s;"></span>
+                                <span class="eq-bar w-1.5 bg-zinc-300 rounded-full" style="animation-delay: 0.1s;"></span>
+                                <span class="eq-bar w-1.5 bg-white rounded-full" style="animation-delay: 0.5s;"></span>
+                                <span class="eq-bar w-1.5 bg-zinc-400 rounded-full" style="animation-delay: 0.3s;"></span>
+                                <span class="eq-bar w-1.5 bg-white rounded-full" style="animation-delay: 0.15s;"></span>
+                                <span class="eq-bar w-1.5 bg-zinc-300 rounded-full" style="animation-delay: 0.45s;"></span>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-white/15 border border-white/50 flex items-center justify-center text-white group-hover:bg-white group-hover:text-pitchBlack transition-all">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5 z-10 bg-gradient-to-t from-black via-black/80 to-transparent -mx-4 -mb-4 p-4">
+                            <p class="font-mono text-[11px] text-zinc-300">@donkavii0</p>
+                            <h3 class="font-display font-bold text-sm text-white leading-snug">Slowed &amp; Reverb Dark Edits</h3>
+                            <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400 pt-1">
+                                <span><i class="fa-solid fa-heart text-white mr-1"></i> 640</span>
+                                <a href="https://www.tiktok.com/@donkavii0/video/7710989938589748488?is_from_webapp=1&sender_device=pc&web_id=7647615136265979400" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-white underline hover:text-zinc-300">Watch &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 2: Negative Art & Glitch Visuals -->
+                <div onclick="openVideoModal(1)" class="horror-card rounded-2xl p-3.5 border border-white/20 flex flex-col justify-between cursor-pointer group">
+                    <div class="relative aspect-[9/16] w-full rounded-xl bg-gradient-to-tr from-black via-zinc-900 to-zinc-800 border border-white/15 overflow-hidden flex flex-col justify-between p-4">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-zinc-400 z-10">
+                            <span class="px-2 py-0.5 rounded bg-black/70 border border-white/20 text-white">02 // INVERT</span>
+                            <span>GLITCH FX</span>
+                        </div>
+
+                        <div class="my-auto flex flex-col items-center justify-center gap-3 z-10">
+                            <div class="relative w-24 h-24 rounded-2xl border border-white/40 flex items-center justify-center bg-black/60">
+                                <span class="font-horror text-3xl tracking-widest text-white horror-glitch-text">VOID</span>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-white/15 border border-white/50 flex items-center justify-center text-white group-hover:bg-white group-hover:text-pitchBlack transition-all">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5 z-10 bg-gradient-to-t from-black via-black/80 to-transparent -mx-4 -mb-4 p-4">
+                            <p class="font-mono text-[11px] text-zinc-300">@donkavii0</p>
+                            <h3 class="font-display font-bold text-sm text-white leading-snug">Negative Art &amp; Glitch Visuals</h3>
+                            <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400 pt-1">
+                                <span><i class="fa-solid fa-heart text-white mr-1"></i> 412</span>
+                                <span class="text-white underline">Preview &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 3: Free Fire Claw Highlights -->
+                <div onclick="openVideoModal(2)" class="horror-card rounded-2xl p-3.5 border border-white/20 flex flex-col justify-between cursor-pointer group">
+                    <div class="relative aspect-[9/16] w-full rounded-xl bg-gradient-to-b from-[#0b0b0d] via-zinc-900 to-black border border-white/15 overflow-hidden flex flex-col justify-between p-4">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-zinc-400 z-10">
+                            <span class="px-2 py-0.5 rounded bg-black/70 border border-white/20 text-white">03 // CLAW HUD</span>
+                            <span>60 FPS</span>
+                        </div>
+
+                        <div class="my-auto flex flex-col items-center justify-center gap-3 z-10">
+                            <div class="relative w-24 h-24 rounded-full border border-white/35 flex items-center justify-center">
+                                <i class="fa-solid fa-crosshairs text-3xl text-white"></i>
+                            </div>
+                            <div class="px-2.5 py-1 rounded bg-white/10 border border-white/30 font-mono text-[10px] text-white tracking-wider">
+                                HEADSHOT // +1 ELIM
+                            </div>
+                            <div class="w-11 h-11 rounded-full bg-white/15 border border-white/50 flex items-center justify-center text-white group-hover:bg-white group-hover:text-pitchBlack transition-all">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5 z-10 bg-gradient-to-t from-black via-black/80 to-transparent -mx-4 -mb-4 p-4">
+                            <p class="font-mono text-[11px] text-zinc-300">@donkavii0</p>
+                            <h3 class="font-display font-bold text-sm text-white leading-snug">Free Fire Claw Highlights</h3>
+                            <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400 pt-1">
+                                <span><i class="fa-solid fa-heart text-white mr-1"></i> 496</span>
+                                <span class="text-white underline">Preview &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 4: KAVIXZ Viral Shorts & Rankings -->
+                <div onclick="openVideoModal(3)" class="horror-card rounded-2xl p-3.5 border border-white/20 flex flex-col justify-between cursor-pointer group">
+                    <div class="relative aspect-[9/16] w-full rounded-xl bg-gradient-to-b from-zinc-900 via-black to-[#070709] border border-white/15 overflow-hidden flex flex-col justify-between p-4">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-zinc-400 z-10">
+                            <span class="px-2 py-0.5 rounded bg-white text-pitchBlack font-bold">04 // MAIN</span>
+                            <span>TOP RANKING</span>
+                        </div>
+
+                        <div class="my-auto flex flex-col items-center justify-center gap-3 z-10">
+                            <div class="w-full px-3 space-y-1.5 font-mono text-[11px]">
+                                <div class="flex justify-between px-2.5 py-1 rounded bg-white text-pitchBlack font-bold">
+                                    <span>#1</span><span>LEGENDARY</span>
+                                </div>
+                                <div class="flex justify-between px-2.5 py-1 rounded bg-white/10 text-zinc-300 border border-white/15">
+                                    <span>#2</span><span>EPIC DROP</span>
+                                </div>
+                                <div class="flex justify-between px-2.5 py-1 rounded bg-white/5 text-zinc-500 border border-white/10">
+                                    <span>#3</span><span>VIRAL CLIP</span>
+                                </div>
+                            </div>
+                            <div class="w-11 h-11 rounded-full bg-white/15 border border-white/50 flex items-center justify-center text-white group-hover:bg-white group-hover:text-pitchBlack transition-all">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5 z-10 bg-gradient-to-t from-black via-black/80 to-transparent -mx-4 -mb-4 p-4">
+                            <p class="font-mono text-[11px] text-zinc-300">@× K A V I X Z ⚡🥷</p>
+                            <h3 class="font-display font-bold text-sm text-white leading-snug">KAVIXZ Viral Shorts &amp; Rankings</h3>
+                            <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400 pt-1">
+                                <span><i class="fa-solid fa-bolt text-white mr-1"></i> VIRAL</span>
+                                <span class="text-white underline">Preview &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. SKILLS & INTERESTS GRID -->
+        <section id="skills" class="space-y-10">
+            <div class="text-center space-y-3">
+                <span class="text-xs font-mono uppercase tracking-[0.25em] text-zinc-400">// WHAT I DO</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Skills &amp; Craft</h2>
+                <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto">
+                    A mix of structured logic, creative visual editing, and market discipline.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Skill 1: Web Development -->
+                <div class="horror-card rounded-2xl p-6 border border-white/20 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/25 flex items-center justify-center text-white text-xl">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Web Development</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        Building responsive, dark-themed web interfaces and interactive components using clean HTML, CSS, and modern frontend layouts.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-xs font-mono text-zinc-300">HTML5</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-xs font-mono text-zinc-300">CSS3 / Tailwind</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-xs font-mono text-zinc-300">UI/UX</span>
+                    </div>
+                </div>
+
+                <!-- Skill 2: Video Editing & Content Creation -->
+                <div class="horror-card rounded-2xl p-6 border border-white/20 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/25 flex items-center justify-center text-white text-xl">
+                        <i class="fa-solid fa-film"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Video Editing &amp; Content</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        Crafting punchy short-form edits, slowed &amp; reverb atmosphere, glitch transitions, and engaging social media storytelling.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-xs font-mono text-zinc-300">Short-Form Edits</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-xs font-mono text-zinc-300">Slowed &amp; Reverb</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-xs font-mono text-zinc-300">TikTok &amp; Reels</span>
+                    </div>
+                </div>
+
+                <!-- Skill 3: Technical Analysis -->
+                <div class="horror-card rounded-2xl p-6 border border-white/20 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/25 flex items-center justify-center text-white text-xl">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Technical Analysis</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        Studying price action, market structure, liquidity, and chart probabilities with patience and risk awareness.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-xs font-mono text-zinc-300">Price Action</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-xs font-mono text-zinc-300">Market Structure</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-xs font-mono text-zinc-300">Risk Management</span>
+                    </div>
+                </div>
+
+                <!-- Skill 4: Gaming & Digital Culture -->
+                <div class="horror-card rounded-2xl p-6 border border-white/20 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/25 flex items-center justify-center text-white text-xl">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Gaming &amp; Digital Culture</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        Fast reflexes, competitive focus, and exploring cyber/dark aesthetics across games and online communities.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-xs font-mono text-zinc-300">Competitive Play</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-xs font-mono text-zinc-300">KAVIXZ ⚡🥷</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-xs font-mono text-zinc-300">Community</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SOCIAL PLATFORMS HUB -->
+        <section id="socials" class="space-y-10">
+            <div class="text-center space-y-3">
+                <span class="text-xs font-mono uppercase tracking-[0.25em] text-zinc-400">// CONNECT WITH ME</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Social Platforms</h2>
+                <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto">
+                    Find me across my TikTok accounts, group space, and content channels.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1: Don Kavee TikTok -->
+                <div class="horror-card rounded-2xl p-6 border border-white/20 flex flex-col justify-between space-y-5">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/25 flex items-center justify-center text-white text-2xl">
+                                <i class="fa-brands fa-tiktok"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white">Don Kavee ⛈️</h3>
+                                <p class="font-mono text-xs text-zinc-400">@donkavii0</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-white/10 text-zinc-200 border border-white/20">TikTok</span>
+                    </div>
+
+                    <p class="text-sm text-zinc-400">
+                        Kaviru Methsara • Personal &amp; creative TikTok profile with 125 followers and 1,548 likes.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="https://www.tiktok.com/@donkavii0?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl btn-ghost-white font-bold text-sm">
+                            Open Profile <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs"></i>
+                        </a>
+                        <button type="button" onclick="copyHandle('@donkavii0')" class="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-mono border border-white/20 transition-all flex items-center gap-2 cursor-pointer" title="Copy @donkavii0">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Main Account KAVIXZ -->
+                <div class="horror-card rounded-2xl p-6 border border-white/20 flex flex-col justify-between space-y-5">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/25 flex items-center justify-center text-white text-xl font-mono font-bold">
+                                KX
+                            </div>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white">× K A V I X Z ⚡🥷</h3>
+                                <p class="font-mono text-xs text-zinc-400">Main Account</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-white text-pitchBlack font-semibold">Main</span>
+                    </div>
+
+                    <p class="text-sm text-zinc-400">
+                        Primary brand identity for edits, highlights, and high-energy drops.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-2.5 bg-white/[0.03] border border-white/15 rounded-xl p-3 text-center">
+                        <div>
+                            <p id="kavixzFollowers" class="font-display text-base font-bold text-white">--</p>
+                            <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Followers</p>
+                        </div>
+                        <div class="border-l border-white/10">
+                            <p id="kavixzLikes" class="font-display text-base font-bold text-white">--</p>
+                            <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Likes</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="https://www.tiktok.com/@kavixz" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl btn-ghost-white font-bold text-sm">
+                            Visit Main Account <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs"></i>
+                        </a>
+                        <button type="button" onclick="copyHandle('× K A V I X Z ⚡🥷')" class="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-mono border border-white/20 transition-all flex items-center gap-2 cursor-pointer" title="Copy Handle">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: TikTok Group -->
+                <div class="horror-card rounded-2xl p-6 border border-white/20 flex flex-col justify-between space-y-5">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/25 flex items-center justify-center text-white text-xl">
+                                <i class="fa-solid fa-users"></i>
+            <!-- Interactive Video Preview Modal -->
+            <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+                <div class="horror-card relative w-full max-w-md rounded-3xl border border-white/30 bg-[#08080a] p-6 space-y-5 shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                        <div class="flex items-center gap-2 font-mono text-xs text-zinc-400">
+                            <span class="w-2 h-2 rounded-full bg-white neon-flicker"></span>
+                            <span>IN-PAGE PLAYER // <span id="modalTag" class="text-white">REEL</span></span>
+                        </div>
+                        <button type="button" onclick="closeVideoModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white hover:text-pitchBlack text-white flex items-center justify-center transition-colors cursor-pointer">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <!-- Embedded Video / Interactive In-Page Player Container -->
+                    <div class="relative w-full h-[380px] sm:h-[420px] rounded-2xl bg-black border border-white/20 overflow-hidden flex flex-col items-center justify-center">
+                        <!-- Embedded TikTok iframe (shown when embedId is present) -->
+                        <iframe id="tiktokEmbedFrame" src="" class="hidden w-full h-full border-0" allow="encrypted-media; fullscreen" allowfullscreen></iframe>
+
+                        <!-- Built-in In-Page Horror/Audio Visualizer Fallback Screen -->
+                        <div id="inPageVisualPlayer" class="w-full h-full flex flex-col items-center justify-center p-5 text-center space-y-4">
+                            <p id="modalScreenBanner" class="font-display font-black text-xl sm:text-2xl text-white tracking-wider horror-glitch-text">DON KAVEE</p>
+                            <div class="flex items-end justify-center gap-1.5 h-12">
+                                <span class="eq-bar w-1.5 bg-white rounded-full" style="animation-delay: 0.05s;"></span>
+                                <span class="eq-bar w-1.5 bg-zinc-400 rounded-full" style="animation-delay: 0.25s;"></span>
+                                <span class="eq-bar w-1.5 bg-white rounded-full" style="animation-delay: 0.15s;"></span>
+                                <span class="eq-bar w-1.5 bg-zinc-300 rounded-full" style="animation-delay: 0.4s;"></span>
+                                <span class="eq-bar w-1.5 bg-white rounded-full" style="animation-delay: 0.2s;"></span>
+                                <span class="eq-bar w-1.5 bg-zinc-400 rounded-full" style="animation-delay: 0.35s;"></span>
+                                <span class="eq-bar w-1.5 bg-white rounded-full" style="animation-delay: 0.1s;"></span>
+                            </div>
+                            <span id="playerStatusLabel" class="font-mono text-[10px] text-zinc-400 tracking-widest uppercase">PLAYING IN WEBPAGE</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-xs font-mono text-zinc-400">
+                            <span id="modalAuthor" class="text-white">@donkavii0</span>
+                            <span id="modalStats">1,548 Total Account Likes</span>
+                        </div>
+                        <h3 id="modalTitle" class="font-display text-xl font-bold text-white">Slowed &amp; Reverb Dark Edits</h3>
+                        <p id="modalDesc" class="text-sm text-zinc-400 leading-relaxed">
+                            Dark atmospheric audio slowed + reverb visuals crafted in CapCut &amp; Lightroom.
+                        </p>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                        <button type="button" onclick="closeVideoModal()" class="flex-1 py-3 px-5 rounded-xl btn-ghost-white font-bold text-sm text-center cursor-pointer">
+                            Close Preview
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Interactive Video Preview Modal -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="horror-card relative w-full max-w-md rounded-3xl border border-white/30 bg-[#08080a] p-6 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                <div class="flex items-center gap-2 font-mono text-xs text-zinc-400">
+                    <span class="w-2 h-2 rounded-full bg-white neon-flicker"></span>
+                    <span>PREVIEW // <span id="modalTag" class="text-white">REEL</span></span>
+                </div>
+                <button type="button" onclick="closeVideoModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white hover:text-pitchBlack text-white flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="relative aspect-video w-full rounded-2xl bg-black border border-white/20 overflow-hidden flex flex-col items-center justify-center p-5 text-center">
+                <p id="modalScreenBanner" class="font-display font-black text-xl sm:text-2xl text-white tracking-wider mb-3 horror-glitch-text">DON KAVEE</p>
+                <div class="flex items-end justify-center gap-1.5 h-12">
+                    <span class="eq-bar w-1.5 bg-white rounded-full" style="animation-delay: 0.05s;"></span>
+                    <span class="eq-bar w-1.5 bg-zinc-400 rounded-full" style="animation-delay: 0.25s;"></span>
+                    <span class="eq-bar w-1.5 bg-white rounded-full" style="animation-delay: 0.15s;"></span>
+                    <span class="eq-bar w-1.5 bg-zinc-300 rounded-full" style="animation-delay: 0.4s;"></span>
+                    <span class="eq-bar w-1.5 bg-white rounded-full" style="animation-delay: 0.2s;"></span>
+                    <span class="eq-bar w-1.5 bg-zinc-400 rounded-full" style="animation-delay: 0.35s;"></span>
+                    <span class="eq-bar w-1.5 bg-white rounded-full" style="animation-delay: 0.1s;"></span>
+                </div>
+                <span class="mt-3 font-mono text-[10px] text-zinc-400 tracking-widest uppercase">REEL PREVIEW</span>
+            </div>
+
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs font-mono text-zinc-400">
+                    <span id="modalAuthor" class="text-white">@donkavii0</span>
+                    <span id="modalStats">1,548 Total Account Likes</span>
+                </div>
+                <h3 id="modalTitle" class="font-display text-xl font-bold text-white">Slowed &amp; Reverb Dark Edits</h3>
+                <p id="modalDesc" class="text-sm text-zinc-400 leading-relaxed">
+                    Dark atmospheric audio slowed + reverb visuals crafted in CapCut &amp; Lightroom.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-3 pt-1">
+                <a id="modalTikTokLink" href="https://www.tiktok.com/@donkavii0" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-5 rounded-xl btn-ghost-white font-bold text-sm text-center flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-tiktok"></i> <span id="modalBtnText">Watch on TikTok (@donkavii0)</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/15 bg-black/80 py-8 text-center text-xs font-mono text-zinc-500">
+        <p>KAVIRU METHSARA • DON KAVEE ⛈️ • × K A V I X Z ⚡🥷</p>
+    </footer>
+
+    <script>
+        // Safe wrapper for DOM updates
+        function safeSetText(id, text) {
+            try {
+                const el = document.getElementById(id);
+                if (el) el.textContent = text;
+            } catch (e) {
+                // Ignore DOM errors
+            }
+        }
+
+        // VHS REC elapsed timer
+        let vhsSeconds = 0;
+        setInterval(() => {
+            try {
+                vhsSeconds += 1;
+                const hrs = String(Math.floor(vhsSeconds / 3600)).padStart(2, '0');
+                const mins = String(Math.floor((vhsSeconds % 3600) / 60)).padStart(2, '0');
+                const secs = String(vhsSeconds % 60).padStart(2, '0');
+                safeSetText('vhsClock', `${hrs}:${mins}:${secs}`);
+            } catch (e) {}
+        }, 1000);
+
+        // Identity switcher (DON KAVEE ⛈️ <-> KAVIXZ ⚡🥷)
+        const identities = [
+            {
+                main: "DON KAVEE ⛈️",
+                sub: "@donkavii0",
+                navShort: "DK",
+                navTitle: "DON KAVEE"
+            },
+            {
+                main: "KAVIXZ ⚡🥷",
+                sub: "MAIN ENTITY",
+                navShort: "KX",
+                navTitle: "KAVIXZ"
+            }
+        ];
+        let currentIdentityIdx = 0;
+
+        function triggerAvatarSwitch() {
+            try {
+                currentIdentityIdx = (currentIdentityIdx + 1) % identities.length;
+                const next = identities[currentIdentityIdx];
+                const core = document.getElementById('textAvatarCore');
+
+                if (core) core.style.opacity = '0.35';
+                setTimeout(() => {
+                    safeSetText('avatarMainText', next.main);
+        // TikTok Video Preview Modal Logic (In-Page Embedded Player)
+        const videoVaultData = [
+            {
+                tag: "AUDIO // SLOWED",
+                banner: "SLOWED & REVERB",
+                author: "@donkavii0",
+                stats: "640 Likes • Dark Edit",
+                title: "Slowed & Reverb Dark Edits",
+                desc: "Deep slowed & reverb soundscapes paired with moody monochrome visual transitions and subtle CRT grain.",
+                embedId: "7710989938589748488"
+            },
+            {
+                tag: "VISUAL // NEGATIVE",
+                banner: "NEGATIVE GLITCH",
+                author: "@donkavii0",
+                stats: "412 Likes • Glitch Art",
+                title: "Negative Art & Glitch Visuals",
+                desc: "High-contrast inverted shadow frames, RGB split glitches, and dark aesthetic photo grading.",
+                embedId: null
+            },
+            {
+                tag: "GAMING // CLAW HUD",
+                banner: "FREE FIRE CLAW",
+                author: "@donkavii0",
+                stats: "496 Likes • 60 FPS",
+                title: "Free Fire Claw Highlights",
+                desc: "Fast-reflex multi-finger claw movement, one-tap headshots, and synchronized beat-drop transitions.",
+                embedId: null
+            },
+            {
+                tag: "MAIN // KAVIXZ",
+                banner: "× K A V I X Z ⚡🥷",
+                author: "@× K A V I X Z ⚡🥷",
+                stats: "Main Account • Viral",
+                title: "KAVIXZ Viral Shorts & Rankings",
+                desc: "High-retention ranking countdowns, viral comedy edits, and signature KAVIXZ creator drops.",
+                embedId: null
+            }
+        ];
+
+        function openVideoModal(index) {
+            try {
+                const data = videoVaultData[index];
+                const modal = document.getElementById('videoModal');
+                const iframe = document.getElementById('tiktokEmbedFrame');
+                const visualPlayer = document.getElementById('inPageVisualPlayer');
+                if (!data || !modal) return;
+
+                safeSetText('modalTag', data.tag);
+                safeSetText('modalScreenBanner', data.banner);
+                safeSetText('modalAuthor', data.author);
+                safeSetText('modalStats', data.stats);
+                safeSetText('modalTitle', data.title);
+                safeSetText('modalDesc', data.desc);
+
+                if (iframe && visualPlayer) {
+                    if (data.embedId) {
+                        iframe.src = `https://www.tiktok.com/embed/v2/${data.embedId}`;
+                        iframe.classList.remove('hidden');
+                        visualPlayer.classList.add('hidden');
+                    } else {
+                        iframe.src = '';
+                        iframe.classList.add('hidden');
+                        visualPlayer.classList.remove('hidden');
+                    }
+                }
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } catch (e) {}
+        }
+
+        function closeVideoModal() {
+            try {
+                const modal = document.getElementById('videoModal');
+                const iframe = document.getElementById('tiktokEmbedFrame');
+                if (iframe) {
+                    iframe.src = '';
+                    iframe.classList.add('hidden');
+                }
+                if (!modal) return;
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            } catch (e) {}
+        }
+
+        const videoModalEl = document.getElementById('videoModal');
+        if (videoModalEl) {
+            videoModalEl.addEventListener('click', (e) => {
+                if (e.target && e.target.id === 'videoModal') closeVideoModal();
+            });
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeVideoModal();
+        });
+
+        // One-Click Copy & Monochrome Toast
+        function copyHandle(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Copied: ${text}`);
+            } catch (err) {
+                showToast('Unable to copy');
+            }
+            if (tempInput.parentNode) {
+                document.body.removeChild(tempInput);
+            }
+        }
+
+        function showToast(message) {
+            try {
+                let toast = document.getElementById('customToast');
+                if (!toast) {
+                    toast = document.createElement('div');
+                    toast.id = 'customToast';
+                    toast.className = 'fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-white text-black font-mono text-xs font-bold shadow-2xl transition-all duration-300 transform translate-y-10 opacity-0 flex items-center gap-2';
+                    document.body.appendChild(toast);
+                }
+                toast.innerHTML = `<i class="fa-solid fa-check"></i> <span>${message}</span>`;
+                requestAnimationFrame(() => {
+                    toast.classList.remove('translate-y-10', 'opacity-0');
+                });
+                clearTimeout(window.toastTimeout);
+                window.toastTimeout = setTimeout(() => {
+                    toast.classList.add('translate-y-10', 'opacity-0');
+                }, 2500);
+            } catch (e) {}
+        }
+
+        // Dynamic Typewriter Effect
+        const roles = [
+            "Web Developer // HTML & CSS",
+            "Video Editor // Slowed & Reverb",
+            "Technical Analyst // SMC & Wyckoff",
+            "Competitive Gamer // Claw HUD"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeEffect() {
+            try {
+                const typeTarget = document.getElementById('typewriterText');
+                if (!typeTarget) return;
+
+                const currentRole = roles[roleIndex];
+                if (isDeleting) {
+                    charIndex = Math.max(0, charIndex - 1);
+                    typeTarget.textContent = currentRole.substring(0, charIndex);
+                } else {
+                    charIndex = Math.min(currentRole.length, charIndex + 1);
+                    typeTarget.textContent = currentRole.substring(0, charIndex);
+                }
+
+                let delay = isDeleting ? 45 : 85;
+                if (!isDeleting && charIndex === currentRole.length) {
+                    delay = 1800;
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    delay = 400;
+                }
+                setTimeout(typeEffect, delay);
+            } catch (e) {}
+        }
+
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            setTimeout(typeEffect, 0);
+        } else {
+            window.addEventListener('DOMContentLoaded', typeEffect);
+        }
+    </script>
+</body>
+</html>
